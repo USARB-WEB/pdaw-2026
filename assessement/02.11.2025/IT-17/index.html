@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Varianta IT-17 – Pepiniera Răsad Verde</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+            color: #1e2a38;
+            background-color: #eef0f3;
+        }
+
+        .page {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 32px 16px 48px;
+        }
+
+        header {
+            padding: 24px 28px;
+            border-radius: 12px;
+            background-color: #1e2a38;
+            color: #fff;
+        }
+
+        header h1 { margin: 0; font-size: 30px; line-height: 1.2; }
+
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 24px;
+            margin-top: 12px;
+            color: #c9d3de;
+        }
+
+        .meta b { color: #fff; }
+
+        section {
+            margin-top: 20px;
+            padding: 24px 28px;
+            border-radius: 12px;
+            background-color: #fff;
+        }
+
+        h2 { margin: 0 0 12px; font-size: 22px; }
+
+        p { margin: 0 0 12px; }
+
+        .designs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        figure { margin: 0; }
+
+        figure img {
+            display: block;
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #d5dae1;
+        }
+
+        figcaption { margin-top: 8px; font-weight: bold; }
+
+        figcaption span { display: block; font-weight: normal; color: #5c6b7a; font-size: 14px; }
+
+        .colors { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+        .color {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px 6px 6px;
+            border-radius: 8px;
+            background-color: #f4f6f8;
+            font-size: 14px;
+        }
+
+        .chip { width: 28px; height: 28px; border-radius: 6px; }
+
+        
+        
+        
+
+        table { width: 100%; border-collapse: collapse; }
+
+        th, td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e1e5ea;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th { background-color: #f4f6f8; font-size: 14px; }
+
+        td.points, th.points { width: 90px; text-align: center; white-space: nowrap; }
+
+        tr.total td { font-weight: bold; border-bottom: none; }
+
+        tr.bonus td { color: #b35c00; }
+
+        code {
+            padding: 1px 5px;
+            border-radius: 4px;
+            background-color: #f1f3f5;
+            font-size: 14px;
+        }
+
+        pre {
+            margin: 0;
+            padding: 14px;
+            border-radius: 8px;
+            background-color: #f4f6f8;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+
+        ol, ul { margin: 0 0 12px; padding-left: 22px; }
+
+        .mt { margin-top: 14px; }
+
+        li { margin: 4px 0; }
+
+        .note {
+            padding: 12px 16px;
+            border-left: 4px solid #f77f00;
+            border-radius: 6px;
+            background-color: #fff4e6;
+        }
+
+        @media (max-width: 700px) {
+            .designs { grid-template-columns: 1fr; }
+            header, section { padding: 20px 16px; }
+        }
+
+        @media print {
+            body { background-color: #fff; }
+            .page { padding: 0; }
+            header { background-color: #fff; color: #1e2a38; border: 2px solid #1e2a38; }
+            .meta, .meta b { color: #1e2a38; }
+            section { padding: 12px 0; }
+        }
+                    
+        .scroll { overflow-x: auto; }
+
+        table.commits td:last-child { white-space: nowrap; }
+
+        h3 { margin: 0 0 8px; font-size: 18px; }
+    
+
+        .scroll { overflow-x: auto; }
+
+        table.commits td:last-child { white-space: nowrap; }
+
+        h3 { margin: 0 0 8px; font-size: 18px; }
+    
+
+        .scroll { overflow-x: auto; }
+
+        table.commits td:last-child { white-space: nowrap; }
+
+        h3 { margin: 0 0 8px; font-size: 18px; }
+            
+        .steps { margin: 16px 0; padding: 0; list-style: none; }
+
+        .steps li {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 14px 0;
+            border-bottom: 1px solid #e1e5ea;
+        }
+
+        .steps li:last-child { border-bottom: none; }
+
+        .step-n {
+            flex: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #1e2a38;
+            color: #fff;
+            font-weight: bold;
+            line-height: 30px;
+            text-align: center;
+        }
+
+        .step-body { flex: 1; }
+
+        .step-body > b { display: block; }
+
+        .step-body p { margin: 2px 0 0; color: #3d4a57; }
+
+        .step-img {
+            flex: none;
+            padding: 3px 10px;
+            border-radius: 12px;
+            background-color: #e8eef5;
+            color: #1e2a38;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .scroll { overflow-x: auto; }
+
+        table.tests td { font-size: 15px; }
+
+        .good { color: #1d7a3a; font-weight: bold; }
+
+        .bad { color: #c0392b; font-weight: bold; }
+
+        .tag { padding: 1px 8px; border-radius: 10px; background-color: #eef0f3; font-size: 13px; }
+
+        table.commits td:last-child { white-space: nowrap; }
+
+        h3 { margin: 0 0 8px; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <div class="page">
+
+        <header>
+            <h1>Varianta IT-17 · Pepiniera Răsad Verde 🌱</h1>
+            <div class="meta">
+                <span>Tip: <b>Counter</b></span>
+                <span>Timp: <b>90 de minute</b></span>
+                <span>Nivel: <b>începător</b></span>
+                <span>Repository: <b>pdaw-js-IT-17</b></span>
+            </div>
+        </header>
+
+        <section>
+            <h2>Sarcina</h2>
+            <p>Realizați pagina „Pepiniera Răsad Verde” după designul de mai jos: un counter pentru <b>răsaduri</b>. Butoanele <b>+</b> și <b>−</b> schimbă numărul, iar pagina calculează imediat totalul, cu reducere de la 20 răsaduri.</p>
+        </section>
+
+        <section>
+            <h2>Designul</h2>
+            <div class="designs">
+                <figure>
+                    <img src="img/design-1-start.png" alt="La deschidere">
+                    <figcaption>1. La deschidere<span>Numărul 0</span></figcaption>
+                </figure>
+                <figure>
+                    <img src="img/design-2-numarare.png" alt="După câteva click-uri">
+                    <figcaption>2. După câteva click-uri<span>Numărul 8, încă fără reducere</span></figcaption>
+                </figure>
+                <figure>
+                    <img src="img/design-3-maxim.png" alt="La maximum">
+                    <figcaption>3. La maximum<span>Reducere, mesajul de maximum, + gri</span></figcaption>
+                </figure>
+            </div>
+            <div class="colors">
+                <div class="color"><div class="chip" style="background-color: #1b4332;"></div>#1b4332 · fundalul paginii</div>
+                <div class="color"><div class="chip" style="background-color: #52b788;"></div>#52b788 · butoanele</div>
+                
+            </div>
+            <p class="mt">Caseta are 340px lățime, colțuri rotunjite și stă în mijlocul ecranului. Font: Arial.</p>
+        </section>
+
+        <section>
+            <h2>Ce trebuie să facă pagina</h2>
+            <table>
+                <tbody>
+                    <tr><td>Numărul la deschidere</td><td><b>0</b></td></tr>
+                    <tr><td>Cel mai mic număr</td><td><b>0</b>: butonul − nu mai scade și devine gri</td></tr>
+                    <tr><td>Cel mai mare număr</td><td><b>30</b>: butonul + nu mai crește, devine gri și apare mesajul <b>Cel mult 30 de răsaduri pe comandă</b></td></tr>
+                    <tr><td>Prețul</td><td>12 lei / răsad; totalul = număr × 12</td></tr>
+                    <tr><td>Reducerea</td><td>de la <b>20</b> răsaduri totalul scade cu 10% și apare eticheta verde <b>Reducere 10% de la 20 răsaduri</b></td></tr>
+                    <tr><td>Exemple</td><td>8 → <b>96 lei</b> · 20 → <b>216 lei</b> · 30 → <b>324 lei</b></td></tr>
+                </tbody>
+            </table>
+            <ol class="steps">
+                <li>
+                    <span class="step-n">1</span>
+                    <div class="step-body"><b>La deschidere</b><p>Numărul e 0, butonul − e gri.</p></div>
+                    <span class="step-img">imaginea 1</span>
+                </li>
+                <li>
+                    <span class="step-n">2</span>
+                    <div class="step-body"><b>Click pe +</b><p>Numărul crește cu 1, dar nu trece de 30.</p></div>
+                    
+                </li>
+                <li>
+                    <span class="step-n">3</span>
+                    <div class="step-body"><b>Click pe −</b><p>Numărul scade cu 1, dar nu coboară sub 0.</p></div>
+                    
+                </li>
+                <li>
+                    <span class="step-n">4</span>
+                    <div class="step-body"><b>După fiecare click</b><p>Se actualizează numărul, totalul, eticheta de reducere, mesajul și culoarea butoanelor.</p></div>
+                    <span class="step-img">imaginea 2</span>
+                </li>
+                <li>
+                    <span class="step-n">5</span>
+                    <div class="step-body"><b>Când numărul ajunge la 30</b><p>Apare mesajul <b>Cel mult 30 de răsaduri pe comandă</b> și butonul + devine gri.</p></div>
+                    <span class="step-img">imaginea 3</span>
+                </li>
+                <li>
+                    <span class="step-n">6</span>
+                    <div class="step-body"><b>Click pe Resetează</b><p>Numărul revine la 0.</p></div>
+                    <span class="step-img">imaginea 1</span>
+                </li>
+            </ol>
+            <p>Ce folosiți: o variabilă <code>let</code>, <code>getElementById</code>, <code>addEventListener</code>, <code>if</code>,
+                <code>textContent</code>, <code>classList.add</code> / <code>classList.remove</code>, <code>style.display</code>.</p>
+            <p class="note"><b>Bonus:</b> tastele săgeată <b>↑</b> și <b>↓</b> fac același lucru ca butoanele + și −
+                (evenimentul <code>keydown</code>).</p>
+        </section>
+
+        <section>
+            <h2>Date de test</h2>
+            <p>Când ați terminat, verificați pagina cu datele de mai jos, rând cu rând, în ordine. Dacă pagina voastră arată exact ce scrie în ultima coloană, lucrarea e făcută corect. Profesorul verifică lucrarea cu aceleași date.</p>
+            
+            <div class="scroll">
+            <table class="tests">
+                <thead>
+                    <tr><th>Ce faceți</th><th>Numărul</th><th>Totalul</th><th>Ce se mai vede</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Deschideți pagina</td><td><b>0</b></td><td>0 lei</td><td>− gri</td></tr>
+                    <tr><td>Apăsați −</td><td><b>0</b></td><td>0 lei</td><td>− gri</td></tr>
+                    <tr><td>Apăsați + o dată</td><td><b>1</b></td><td>12 lei</td><td>—</td></tr>
+                    <tr><td>Apăsați + până ajungeți la 19</td><td><b>19</b></td><td>228 lei</td><td>—</td></tr>
+                    <tr><td>Apăsați + încă o dată</td><td><b>20</b></td><td>216 lei</td><td>eticheta de reducere</td></tr>
+                    <tr><td>Apăsați + până ajungeți la 30</td><td><b>30</b></td><td>324 lei</td><td>eticheta de reducere, mesajul de maximum, + gri</td></tr>
+                    <tr><td>Apăsați + încă o dată</td><td><b>30</b></td><td>324 lei</td><td>eticheta de reducere, mesajul de maximum, + gri</td></tr>
+                    <tr><td>Apăsați −</td><td><b>29</b></td><td>313.2 lei</td><td>eticheta de reducere</td></tr>
+                    <tr><td>Apăsați Resetează</td><td><b>0</b></td><td>0 lei</td><td>− gri</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>Predarea</h2>
+            <p>Lucrarea se predă pe GitHub, într-un repository public <code>pdaw-js-IT-17</code>:</p>
+            <pre>pdaw-js-IT-17/
+├── index.html
+├── css/
+│   └── style.css
+├── js/
+│   └── app.js
+└── README.md     ← numele, grupa, varianta</pre>
+            <h3 class="mt">Când faceți commit</h3>
+            <p>Faceți commit + <code>git push</code> <b>de fiecare dată când ați terminat un rând din tabel</b> și ați verificat în browser că merge. Mesajul commit-ului e cel din ultima coloană.</p>
+            <div class="scroll">
+            <table class="commits">
+                <thead>
+                    <tr><th>Nr.</th><th>Faceți commit când…</th><th>Cum verificați</th><th>Mesajul</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>Ați creat repository-ul, folderele <code>css/</code> și <code>js/</code>, fișierele goale <code>index.html</code>, <code>style.css</code>, <code>app.js</code> și <code>README.md</code> cu numele, grupa și varianta.</td><td>Pe GitHub se văd toate fișierele.</td><td><code>Structura proiectului</code></td></tr>
+                    <tr><td>2</td><td>În <code>index.html</code> există <b>toate</b> elementele din design (titlu, câmpuri, butoane, mesaje, zona de rezultat), fiecare cu <code>id</code>-ul lui, iar <code>style.css</code> și <code>app.js</code> sunt legate.</td><td>Deschideți pagina: totul apare unul sub altul, fără culori. E normal să se vadă încă și mesajele de eroare.</td><td><code>HTML-ul paginii</code></td></tr>
+                    <tr><td>3</td><td>CSS-ul e gata: pagina arată ca <b>imaginea 1</b>. Ce trebuie să apară abia mai târziu (erori, mesaje, rezultat) e ascuns cu <code>display: none</code>.</td><td>Puneți pagina lângă imaginea 1 și comparați culorile, dimensiunile, distanțele.</td><td><code>Stilurile paginii</code></td></tr>
+                    <tr><td>4</td><td>Click pe + și − schimbă numărul cu 1, iar numărul nu iese din limite.</td><td>Apăsați − la început: numărul nu scade. Apăsați + de multe ori: se oprește la maximum.</td><td><code>Butoanele + și −</code></td></tr>
+                    <tr><td>5</td><td>Sub număr se vede totalul corect, iar de la numărul din enunț apar reducerea și eticheta verde.</td><td>Verificați exemplele din tabelul de mai sus. Pagina arată ca <b>imaginea 2</b>.</td><td><code>Totalul și reducerea</code></td></tr>
+                    <tr><td>6</td><td>La maximum apare mesajul și + devine gri, la minimum − devine gri, iar <b>Resetează</b> readuce numărul de la început.</td><td>Mergeți până la maximum: pagina arată ca <b>imaginea 3</b>. Apăsați Resetează.</td><td><code>Maximum, butoane gri, Resetează</code></td></tr>
+                </tbody>
+            </table>
+            </div>
+            <p class="mt">Nu faceți un singur commit la sfârșit: fără commit-urile din tabel, punctul pentru GitHub nu se acordă.</p>
+            <ul>
+                <li>Fără stiluri în HTML (<code>style="..."</code>): tot CSS-ul stă în <code>css/style.css</code>.</li>
+                <li>Fără Bootstrap, jQuery sau alte biblioteci.</li>
+                <li>Codul îl scrieți voi. Două lucrări cu cod identic primesc nota 1 amândouă.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Baremul de notare</h2>
+            <table>
+                <thead>
+                    <tr><th>Nr.</th><th>Criteriu</th><th class="points">Puncte</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>HTML: butoanele, numărul, totalul, eticheta de reducere și mesajul au <code>id</code>, fișierele CSS și JS sunt legate</td><td class="points">1</td></tr>
+                    <tr><td>2</td><td>CSS după design: caseta centrată, butoanele rotunde, culorile, eticheta și mesajul</td><td class="points">2</td></tr>
+                    <tr><td>3</td><td>Butonul + mărește numărul, butonul − îl micșorează</td><td class="points">1</td></tr>
+                    <tr><td>4</td><td>Numărul nu coboară sub 0 și nu trece de 30</td><td class="points">1</td></tr>
+                    <tr><td>5</td><td>Totalul se calculează și se afișează corect</td><td class="points">1</td></tr>
+                    <tr><td>6</td><td>Reducerea de 10% de la 20 răsaduri: totalul scade și apare eticheta</td><td class="points">1,5</td></tr>
+                    <tr><td>7</td><td>La maximum apare mesajul și + devine gri; la minimum − devine gri</td><td class="points">1</td></tr>
+                    <tr><td>8</td><td>Butonul Resetează</td><td class="points">0,5</td></tr>
+                    <tr><td>9</td><td>GitHub: repository corect, cele 6 commit-uri din tabel, cu mesajele date</td><td class="points">1</td></tr>
+                    <tr class="total"><td></td><td>Total</td><td class="points">10</td></tr>
+                    <tr class="bonus"><td></td><td>Bonus: tastele ↑ și ↓ (evenimentul <code>keydown</code>) (nota nu depășește 10)</td><td class="points">+1</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+    </div>
+</body>
+</html>

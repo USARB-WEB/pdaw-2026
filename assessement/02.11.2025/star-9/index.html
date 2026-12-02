@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Varianta ★9 – Bugetul lunar</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+            color: #1e2a38;
+            background-color: #eef0f3;
+        }
+
+        .page {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 32px 16px 48px;
+        }
+
+        header {
+            padding: 24px 28px;
+            border-radius: 12px;
+            background-color: #1e2a38;
+            color: #fff;
+        }
+
+        header h1 { margin: 0; font-size: 30px; line-height: 1.2; }
+
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 24px;
+            margin-top: 12px;
+            color: #c9d3de;
+        }
+
+        .meta b { color: #fff; }
+
+        section {
+            margin-top: 20px;
+            padding: 24px 28px;
+            border-radius: 12px;
+            background-color: #fff;
+        }
+
+        h2 { margin: 0 0 12px; font-size: 22px; }
+
+        p { margin: 0 0 12px; }
+
+        .designs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        figure { margin: 0; }
+
+        figure img {
+            display: block;
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #d5dae1;
+        }
+
+        figcaption { margin-top: 8px; font-weight: bold; }
+
+        figcaption span { display: block; font-weight: normal; color: #5c6b7a; font-size: 14px; }
+
+        .colors { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+        .color {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px 6px 6px;
+            border-radius: 8px;
+            background-color: #f4f6f8;
+            font-size: 14px;
+        }
+
+        .chip { width: 28px; height: 28px; border-radius: 6px; }
+
+        
+        
+        
+
+        table { width: 100%; border-collapse: collapse; }
+
+        th, td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e1e5ea;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th { background-color: #f4f6f8; font-size: 14px; }
+
+        td.points, th.points { width: 90px; text-align: center; white-space: nowrap; }
+
+        tr.total td { font-weight: bold; border-bottom: none; }
+
+        tr.bonus td { color: #b35c00; }
+
+        code {
+            padding: 1px 5px;
+            border-radius: 4px;
+            background-color: #f1f3f5;
+            font-size: 14px;
+        }
+
+        pre {
+            margin: 0;
+            padding: 14px;
+            border-radius: 8px;
+            background-color: #f4f6f8;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+
+        ol, ul { margin: 0 0 12px; padding-left: 22px; }
+
+        .mt { margin-top: 14px; }
+
+        li { margin: 4px 0; }
+
+        .note {
+            padding: 12px 16px;
+            border-left: 4px solid #f77f00;
+            border-radius: 6px;
+            background-color: #fff4e6;
+        }
+
+        @media (max-width: 700px) {
+            .designs { grid-template-columns: 1fr; }
+            header, section { padding: 20px 16px; }
+        }
+
+        @media print {
+            body { background-color: #fff; }
+            .page { padding: 0; }
+            header { background-color: #fff; color: #1e2a38; border: 2px solid #1e2a38; }
+            .meta, .meta b { color: #1e2a38; }
+            section { padding: 12px 0; }
+        }
+                    
+        .scroll { overflow-x: auto; }
+
+        table.commits td:last-child { white-space: nowrap; }
+
+        h3 { margin: 0 0 8px; font-size: 18px; }
+    
+
+        .scroll { overflow-x: auto; }
+
+        table.commits td:last-child { white-space: nowrap; }
+
+        h3 { margin: 0 0 8px; font-size: 18px; }
+    
+
+        .scroll { overflow-x: auto; }
+
+        table.commits td:last-child { white-space: nowrap; }
+
+        h3 { margin: 0 0 8px; font-size: 18px; }
+            
+        .steps { margin: 16px 0; padding: 0; list-style: none; }
+
+        .steps li {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 14px 0;
+            border-bottom: 1px solid #e1e5ea;
+        }
+
+        .steps li:last-child { border-bottom: none; }
+
+        .step-n {
+            flex: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #1e2a38;
+            color: #fff;
+            font-weight: bold;
+            line-height: 30px;
+            text-align: center;
+        }
+
+        .step-body { flex: 1; }
+
+        .step-body > b { display: block; }
+
+        .step-body p { margin: 2px 0 0; color: #3d4a57; }
+
+        .step-img {
+            flex: none;
+            padding: 3px 10px;
+            border-radius: 12px;
+            background-color: #e8eef5;
+            color: #1e2a38;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .scroll { overflow-x: auto; }
+
+        table.tests td { font-size: 15px; }
+
+        .good { color: #1d7a3a; font-weight: bold; }
+
+        .bad { color: #c0392b; font-weight: bold; }
+
+        .tag { padding: 1px 8px; border-radius: 10px; background-color: #eef0f3; font-size: 13px; }
+
+        table.commits td:last-child { white-space: nowrap; }
+
+        h3 { margin: 0 0 8px; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <div class="page">
+
+        <header>
+            <h1>Varianta ★9 · Bugetul lunar 💰</h1>
+            <div class="meta">
+                <span>Tip: <b>Buget pe categorii, cu array</b></span>
+                <span>Timp: <b>90 de minute</b></span>
+                <span>Nivel: <b>avansat ★</b></span>
+                <span>Repository: <b>pdaw-js-star-9</b></span>
+            </div>
+        </header>
+
+        <section>
+            <p class="note"><b>Variantă cu steluță.</b> E mai grea: folosește array-uri. Oricine poate alege o variantă cu steluță în locul variantei sale.</p>
+            <h2 class="mt">Sarcina</h2>
+            <p>Realizați bugetul lunar al unui student după designul de mai jos. Cheltuielile se țin într-un array de obiecte; pagina arată totalul pe fiecare categorie și cea mai mare cheltuială.</p>
+        </section>
+
+        <section>
+            <h2>Designul</h2>
+            <div class="designs">
+                <figure>
+                    <img src="img/design-1-gol.png" alt="La deschidere">
+                    <figcaption>1. La deschidere<span>Nicio cheltuială</span></figcaption>
+                </figure>
+                <figure>
+                    <img src="img/design-2-erori.png" alt="Câmpuri greșite">
+                    <figcaption>2. Câmpuri greșite<span>Chenar roșu și mesaje</span></figcaption>
+                </figure>
+                <figure>
+                    <img src="img/design-3-buget.png" alt="Cu 4 cheltuieli">
+                    <figcaption>3. Cu 4 cheltuieli<span>Totaluri pe categorii</span></figcaption>
+                </figure>
+            </div>
+            <div class="colors">
+                <div class="color"><div class="chip" style="background-color: #22333b;"></div>#22333b · fundalul paginii</div>
+                <div class="color"><div class="chip" style="background-color: #2a9d8f;"></div>#2a9d8f · accentul</div>
+            </div>
+            <p class="mt">Caseta are 420px lățime, colțuri rotunjite și stă în mijlocul ecranului. Font: Arial.</p>
+        </section>
+
+        <section>
+            <h2>Ce trebuie să facă pagina</h2>
+            <p><b>Datele:</b> cheltuielile stau într-un array, fiecare un obiect <code>{ name: "Cinema", category: "Distracție", amount: 80 }</code>. O funcție <code>render()</code> calculează totalurile și desenează lista.</p>
+            <ol class="steps">
+                <li>
+                    <span class="step-n">1</span>
+                    <div class="step-body"><b>Click pe Adaugă, cu un câmp greșit</b><p>Descrierea are cel puțin 3 caractere, suma e un număr mai mare ca 0. Câmpul greșit primește chenar roșu și mesaj.</p></div>
+                    <span class="step-img">imaginea 2</span>
+                </li>
+                <li>
+                    <span class="step-n">2</span>
+                    <div class="step-body"><b>Click pe Adaugă, cu date corecte</b><p>Cheltuiala intră în array (<code>push</code>) cu categoria aleasă, câmpurile se golesc.</p></div>
+                    <span class="step-img">imaginea 3</span>
+                </li>
+                <li>
+                    <span class="step-n">3</span>
+                    <div class="step-body"><b>Totalurile</b><p>Pentru fiecare categorie (Mâncare, Transport, Distracție) se adună sumele cheltuielilor din ea. Dedesubt: totalul general și cea mai mare cheltuială, de exemplu „Cumpărături (310 lei)”.</p></div>
+                    <span class="step-img">imaginea 3</span>
+                </li>
+                <li>
+                    <span class="step-n">4</span>
+                    <div class="step-body"><b>Lista „Arată”</b><p>Arată doar cheltuielile din categoria aleasă (<code>filter</code>). Totalurile de sus rămân pentru toate cheltuielile.</p></div>
+                    
+                </li>
+                <li>
+                    <span class="step-n">5</span>
+                    <div class="step-body"><b>Click pe ✕</b><p>Cheltuiala iese din array (<code>splice</code>) și totul se recalculează. Fără cheltuieli în listă apare „Nicio cheltuială”.</p></div>
+                    
+                </li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>Date de test</h2>
+            <p>Când ați terminat, verificați pagina cu datele de mai jos, rând cu rând, în ordine. Dacă pagina voastră arată exact ce scrie în ultima coloană, lucrarea e făcută corect. Profesorul verifică lucrarea cu aceleași date.</p>
+            
+            <div class="scroll">
+            <table class="tests">
+                <thead>
+                    <tr><th>Ce faceți</th><th>Ce trebuie să vedeți</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Deschideți pagina</td><td>Mâncare <b>0</b> · Transport <b>0</b> · Distracție <b>0</b> · Total <b>0</b> · Cea mai mare: – · „Nicio cheltuială”</td></tr>
+                    <tr><td>Adăugați <code>ab</code>, suma <code>-5</code></td><td><span class="bad">eroare</span> la descriere și la sumă</td></tr>
+                    <tr><td>Prânz la cantină, Mâncare, 45</td><td>Mâncare <b>45</b> · Transport <b>0</b> · Distracție <b>0</b> · Total <b>45</b> · Cea mai mare: Prânz la cantină (45 lei)</td></tr>
+                    <tr><td>Abonament troleibuz, Transport, 120 · Cinema, Distracție, 80 · Cumpărături, Mâncare, 310</td><td>Mâncare <b>355</b> · Transport <b>120</b> · Distracție <b>80</b> · Total <b>555</b> · Cea mai mare: Cumpărături (310 lei)</td></tr>
+                    <tr><td>Arată: Mâncare</td><td>în listă: Prânz la cantină, Cumpărături; totalurile nu se schimbă</td></tr>
+                    <tr><td>Arată: Toate, apăsați ✕ la Cumpărături</td><td>Mâncare <b>45</b> · Transport <b>120</b> · Distracție <b>80</b> · Total <b>245</b> · Cea mai mare: Abonament troleibuz (120 lei)</td></tr>
+                    <tr><td>Arată: Distracție, apăsați ✕ la Cinema</td><td>Mâncare <b>45</b> · Transport <b>120</b> · Distracție <b>0</b> · Total <b>165</b> · Cea mai mare: Abonament troleibuz (120 lei) · „Nicio cheltuială” (în filtrul Distracție)</td></tr>
+                </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>Predarea</h2>
+            <p>Lucrarea se predă pe GitHub, într-un repository public <code>pdaw-js-star-9</code>:</p>
+            <pre>pdaw-js-star-9/
+├── index.html
+├── css/
+│   └── style.css
+├── js/
+│   └── app.js
+└── README.md     ← numele, grupa, varianta</pre>
+            <h3 class="mt">Când faceți commit</h3>
+            <p>Faceți commit + <code>git push</code> <b>de fiecare dată când ați terminat un rând din tabel</b> și ați verificat în browser că merge. Mesajul commit-ului e cel din ultima coloană.</p>
+            <div class="scroll">
+            <table class="commits">
+                <thead>
+                    <tr><th>Nr.</th><th>Faceți commit când…</th><th>Cum verificați</th><th>Mesajul</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>Ați creat repository-ul, folderele <code>css/</code> și <code>js/</code>, fișierele goale <code>index.html</code>, <code>style.css</code>, <code>app.js</code> și <code>README.md</code> cu numele, grupa și varianta.</td><td>Pe GitHub se văd toate fișierele.</td><td><code>Structura proiectului</code></td></tr>
+                    <tr><td>2</td><td>În <code>index.html</code> există <b>toate</b> elementele din design (titlu, câmpuri, butoane, mesaje, zona de rezultat), fiecare cu <code>id</code>-ul lui, iar <code>style.css</code> și <code>app.js</code> sunt legate.</td><td>Deschideți pagina: totul apare unul sub altul, fără culori. E normal să se vadă încă și mesajele de eroare.</td><td><code>HTML-ul paginii</code></td></tr>
+                    <tr><td>3</td><td>CSS-ul e gata: pagina arată ca <b>imaginea 1</b>. Ce trebuie să apară abia mai târziu (erori, mesaje, rezultat) e ascuns cu <code>display: none</code>.</td><td>Puneți pagina lângă imaginea 1 și comparați culorile, dimensiunile, distanțele.</td><td><code>Stilurile paginii</code></td></tr>
+                    <tr><td>4</td><td>Butonul <b>Adaugă</b> verifică câmpurile, pune cheltuiala în array, iar <code>render()</code> desenează lista.</td><td>Câmpuri greșite: imaginea 2. Adăugați cele 4 cheltuieli din datele de test.</td><td><code>Adăugarea cheltuielilor</code></td></tr>
+                    <tr><td>5</td><td>Se văd totalurile pe categorii, totalul general și cea mai mare cheltuială.</td><td>Pagina arată ca imaginea 3.</td><td><code>Totalurile</code></td></tr>
+                    <tr><td>6</td><td>Lista „Arată” filtrează cheltuielile, iar ✕ șterge una și recalculează totul.</td><td>Verificați ultimele 3 rânduri din datele de test.</td><td><code>Filtrul și ștergerea</code></td></tr>
+                </tbody>
+            </table>
+            </div>
+            <p class="mt">Nu faceți un singur commit la sfârșit: fără commit-urile din tabel, punctul pentru GitHub nu se acordă.</p>
+            <ul>
+                <li>Fără stiluri în HTML (<code>style="..."</code>): tot CSS-ul stă în <code>css/style.css</code>.</li>
+                <li>Fără Bootstrap, jQuery sau alte biblioteci.</li>
+                <li>Codul îl scrieți voi. Două lucrări cu cod identic primesc nota 1 amândouă.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Baremul de notare</h2>
+            <table>
+                <thead>
+                    <tr><th>Nr.</th><th>Criteriu</th><th class="points">Puncte</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>HTML: câmpurile, totalurile, lista și filtrul au <code>id</code>, fișierele CSS și JS sunt legate</td><td class="points">1</td></tr>
+                    <tr><td>2</td><td>CSS după design: formularul în grid, cele 3 totaluri, lista cu etichete</td><td class="points">2</td></tr>
+                    <tr><td>3</td><td>Validarea celor două câmpuri</td><td class="points">1</td></tr>
+                    <tr><td>4</td><td>Array de obiecte, <code>push</code> și lista desenată din array</td><td class="points">1,5</td></tr>
+                    <tr><td>5</td><td>Totalul pe fiecare categorie și totalul general</td><td class="points">1,5</td></tr>
+                    <tr><td>6</td><td>Cea mai mare cheltuială</td><td class="points">0,5</td></tr>
+                    <tr><td>7</td><td>Filtrul „Arată”</td><td class="points">0,5</td></tr>
+                    <tr><td>8</td><td>Ștergerea cu ✕ și mesajul „Nicio cheltuială”</td><td class="points">1</td></tr>
+                    <tr><td>9</td><td>GitHub: repository corect, cele 6 commit-uri din tabel, cu mesajele date</td><td class="points">1</td></tr>
+                    <tr class="total"><td></td><td>Total</td><td class="points">10</td></tr>
+                    <tr class="bonus"><td></td><td>Bonus: bara colorată sub fiecare categorie, cu lățimea egală cu procentul din total (nota nu depășește 10)</td><td class="points">+1</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+    </div>
+</body>
+</html>
