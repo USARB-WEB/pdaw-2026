@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Varianta IS-1 – Sala Forța</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+            color: #1e2a38;
+            background-color: #eef0f3;
+        }
+
+        .page {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 32px 16px 48px;
+        }
+
+        header {
+            padding: 24px 28px;
+            border-radius: 12px;
+            background-color: #1e2a38;
+            color: #fff;
+        }
+
+        header h1 { margin: 0; font-size: 30px; line-height: 1.2; }
+
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 24px;
+            margin-top: 12px;
+            color: #c9d3de;
+        }
+
+        .meta b { color: #fff; }
+
+        section {
+            margin-top: 20px;
+            padding: 24px 28px;
+            border-radius: 12px;
+            background-color: #fff;
+        }
+
+        h2 { margin: 0 0 12px; font-size: 22px; }
+
+        p { margin: 0 0 12px; }
+
+        .designs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        figure { margin: 0; }
+
+        figure img {
+            display: block;
+            width: 100%;
+            border-radius: 8px;
+            border: 1px solid #d5dae1;
+        }
+
+        figcaption { margin-top: 8px; font-weight: bold; }
+
+        figcaption span { display: block; font-weight: normal; color: #5c6b7a; font-size: 14px; }
+
+        .colors { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+
+        .color {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px 6px 6px;
+            border-radius: 8px;
+            background-color: #f4f6f8;
+            font-size: 14px;
+        }
+
+        .chip { width: 28px; height: 28px; border-radius: 6px; }
+
+        
+        
+        
+
+        table { width: 100%; border-collapse: collapse; }
+
+        th, td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e1e5ea;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th { background-color: #f4f6f8; font-size: 14px; }
+
+        td.points, th.points { width: 90px; text-align: center; white-space: nowrap; }
+
+        tr.total td { font-weight: bold; border-bottom: none; }
+
+        tr.bonus td { color: #b35c00; }
+
+        code {
+            padding: 1px 5px;
+            border-radius: 4px;
+            background-color: #f1f3f5;
+            font-size: 14px;
+        }
+
+        pre {
+            margin: 0;
+            padding: 14px;
+            border-radius: 8px;
+            background-color: #f4f6f8;
+            font-size: 14px;
+            overflow-x: auto;
+        }
+
+        ol, ul { margin: 0 0 12px; padding-left: 22px; }
+
+        .mt { margin-top: 14px; }
+
+        li { margin: 4px 0; }
+
+        .note {
+            padding: 12px 16px;
+            border-left: 4px solid #f77f00;
+            border-radius: 6px;
+            background-color: #fff4e6;
+        }
+
+        @media (max-width: 700px) {
+            .designs { grid-template-columns: 1fr; }
+            header, section { padding: 20px 16px; }
+        }
+
+        @media print {
+            body { background-color: #fff; }
+            .page { padding: 0; }
+            header { background-color: #fff; color: #1e2a38; border: 2px solid #1e2a38; }
+            .meta, .meta b { color: #1e2a38; }
+            section { padding: 12px 0; }
+        }
+                    
+        .scroll { overflow-x: auto; }
+
+        table.commits td:last-child { white-space: nowrap; }
+
+        h3 { margin: 0 0 8px; font-size: 18px; }
+    
+
+        .scroll { overflow-x: auto; }
+
+        table.commits td:last-child { white-space: nowrap; }
+
+        h3 { margin: 0 0 8px; font-size: 18px; }
+    
+
+        .scroll { overflow-x: auto; }
+
+        table.commits td:last-child { white-space: nowrap; }
+
+        h3 { margin: 0 0 8px; font-size: 18px; }
+        
+        .steps { margin: 16px 0; padding: 0; list-style: none; }
+
+        .steps li {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 14px 0;
+            border-bottom: 1px solid #e1e5ea;
+        }
+
+        .steps li:last-child { border-bottom: none; }
+
+        .step-n {
+            flex: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background-color: #1e2a38;
+            color: #fff;
+            font-weight: bold;
+            line-height: 30px;
+            text-align: center;
+        }
+
+        .step-body { flex: 1; }
+
+        .step-body > b { display: block; }
+
+        .step-body p { margin: 2px 0 0; color: #3d4a57; }
+
+        .step-img {
+            flex: none;
+            padding: 3px 10px;
+            border-radius: 12px;
+            background-color: #e8eef5;
+            color: #1e2a38;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .scroll { overflow-x: auto; }
+
+        table.tests td { font-size: 15px; }
+
+        .good { color: #1d7a3a; font-weight: bold; }
+
+        .bad { color: #c0392b; font-weight: bold; }
+
+        .tag { padding: 1px 8px; border-radius: 10px; background-color: #eef0f3; font-size: 13px; }
+
+        table.commits td:last-child { white-space: nowrap; }
+
+        h3 { margin: 0 0 8px; font-size: 18px; }
+    </style>
+</head>
+<body>
+    <div class="page">
+
+        <header>
+            <h1>Varianta IS-1 · Sala Forța 💪</h1>
+            <div class="meta">
+                <span>Tip: <b>Formular cu validare</b></span>
+                <span>Timp: <b>90 de minute</b></span>
+                <span>Nivel: <b>începător</b></span>
+                <span>Repository: <b>pdaw-js-IS-1</b></span>
+            </div>
+        </header>
+
+        <section>
+            <h2>Sarcina</h2>
+            <p>Realizați pagina „Sala Forța” după designul de mai jos: înscrie-te la abonament. La click pe butonul <b>Înscrie-te</b>, pagina verifică datele introduse: arată erorile sau, dacă totul e corect, un mesaj de confirmare.</p>
+        </section>
+
+        <section>
+            <h2>Designul</h2>
+            <div class="designs">
+                <figure>
+                    <img src="img/design-1-formular.png" alt="Formularul">
+                    <figcaption>1. Formularul<span>La deschidere: bifa goală, butonul gri</span></figcaption>
+                </figure>
+                <figure>
+                    <img src="img/design-2-erori.png" alt="Câmpuri greșite">
+                    <figcaption>2. Câmpuri greșite<span>Bifa pusă, chenar roșu și mesaj sub câmp</span></figcaption>
+                </figure>
+                <figure>
+                    <img src="img/design-3-succes.png" alt="Totul e corect">
+                    <figcaption>3. Totul e corect<span>Formularul dispare, apare mesajul</span></figcaption>
+                </figure>
+            </div>
+            <div class="colors">
+                <div class="color"><div class="chip" style="background-color: #1e2a38;"></div>#1e2a38 · fundalul paginii</div>
+                <div class="color"><div class="chip" style="background-color: #f77f00;"></div>#f77f00 · butoanele</div>
+                <div class="color"><div class="chip" style="background-color: #e63946;"></div>#e63946 · erorile</div>
+            </div>
+            <p class="mt">Caseta are 340px lățime, colțuri rotunjite și stă în mijlocul ecranului. Font: Arial.</p>
+        </section>
+
+        <section>
+            <h2>Ce trebuie să facă pagina</h2>
+            <p>La click pe <b>Înscrie-te</b> se verifică fiecare câmp:</p>
+            <table>
+                <thead>
+                    <tr><th>Câmp</th><th>Regula</th><th>Mesajul de eroare</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Nume</td><td>cel puțin 3 caractere</td><td>Numele trebuie să aibă cel puțin 3 litere</td></tr>
+                    <tr><td>Email</td><td>conține <code>@</code></td><td>Emailul trebuie să conțină @</td></tr>
+                    <tr><td>Parolă</td><td>cel puțin 6 caractere</td><td>Parola trebuie să aibă cel puțin 6 caractere</td></tr>
+                </tbody>
+            </table>
+            <ol class="steps">
+                <li>
+                    <span class="step-n">1</span>
+                    <div class="step-body"><b>Bifa „Sunt de acord cu regulile”</b><p>Cât timp nu e bifată, butonul e gri și click-ul pe el nu face nimic. Când o bifați, butonul primește culoarea lui (evenimentul <code>change</code>).</p></div>
+                    <span class="step-img">imaginea 1</span>
+                </li>
+                <li>
+                    <span class="step-n">2</span>
+                    <div class="step-body"><b>Click pe buton, cu un câmp greșit</b><p>Câmpul primește chenar roșu, iar sub el apare mesajul de eroare din tabel.</p></div>
+                    <span class="step-img">imaginea 2</span>
+                </li>
+                <li>
+                    <span class="step-n">3</span>
+                    <div class="step-body"><b>Click pe buton, după ce ați corectat câmpul</b><p>Chenarul roșu și mesajul de eroare ale câmpului corectat dispar.</p></div>
+                    
+                </li>
+                <li>
+                    <span class="step-n">4</span>
+                    <div class="step-body"><b>Click pe buton, cu toate câmpurile corecte</b><p>Formularul se ascunde și apare mesajul <b>Bine ai venit, Ion!</b> (cu datele introduse).</p></div>
+                    <span class="step-img">imaginea 3</span>
+                </li>
+            </ol>
+            <p>Ce folosiți: <code>getElementById</code>, <code>addEventListener</code>, <code>.value</code>,
+                <code>.length</code>, <code>includes</code>, <code>parseInt</code>, <code>.checked</code>, <code>classList.add</code> / <code>classList.remove</code>,
+                <code>style.display</code>, <code>textContent</code>.</p>
+            <p class="note"><b>Bonus:</b> verificarea în timp real — fiecare câmp se verifică chiar în timp ce scrieți
+                în el (evenimentul <code>input</code>), nu doar la click pe buton.</p>
+        </section>
+
+        <section>
+            <h2>Date de test</h2>
+            <p>Când ați terminat, verificați pagina cu datele de mai jos, rând cu rând. Dacă pagina voastră arată exact ce scrie în ultima coloană, lucrarea e făcută corect. Profesorul verifică lucrarea cu aceleași date.</p>
+            <p>La fiecare rând schimbați doar câmpul din tabel; celelalte le completați corect (<code>Ion</code>, <code>ion@mail.md</code>, <code>secret1</code>), puneți bifa și apăsați butonul.</p>
+            <div class="scroll">
+            <table class="tests">
+                <thead>
+                    <tr><th>Câmp</th><th>Valoare introdusă</th><th>Ce trebuie să vedeți</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Nume</td><td><code>Io</code></td><td><span class="bad">eroare</span>: Numele trebuie să aibă cel puțin 3 litere</td></tr>
+                    <tr><td>Nume</td><td><code>Ion</code></td><td><span class="good">corect</span></td></tr>
+                    <tr><td>Email</td><td><i>(gol)</i></td><td><span class="bad">eroare</span>: Emailul trebuie să conțină @</td></tr>
+                    <tr><td>Email</td><td><code>ion.mail.md</code></td><td><span class="bad">eroare</span>: Emailul trebuie să conțină @</td></tr>
+                    <tr><td>Email</td><td><code>ion@mail.md</code></td><td><span class="good">corect</span></td></tr>
+                    <tr><td>Parolă</td><td><code>secre</code></td><td><span class="bad">eroare</span>: Parola trebuie să aibă cel puțin 6 caractere</td></tr>
+                    <tr><td>Parolă</td><td><code>secret</code></td><td><span class="good">corect</span></td></tr>
+                    <tr><td>Parolă</td><td><code>secret1</code></td><td><span class="good">corect</span></td></tr>
+                    <tr><td>Bifa nepusă</td><td>click pe buton</td><td>nu se întâmplă nimic, nicio eroare</td></tr>
+                    <tr><td>Toate corecte</td><td><code>Ion</code>, <code>ion@mail.md</code>, <code>secret1</code></td><td>apare: <b>Bine ai venit, Ion!</b></td></tr>
+                </tbody>
+            </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>Predarea</h2>
+            <p>Lucrarea se predă pe GitHub, într-un repository public <code>pdaw-js-IS-1</code>:</p>
+            <pre>pdaw-js-IS-1/
+├── index.html
+├── css/
+│   └── style.css
+├── js/
+│   └── app.js
+└── README.md     ← numele, grupa, varianta</pre>
+            <h3 class="mt">Când faceți commit</h3>
+            <p>Faceți commit + <code>git push</code> <b>de fiecare dată când ați terminat un rând din tabel</b> și ați verificat în browser că merge. Mesajul commit-ului e cel din ultima coloană.</p>
+            <div class="scroll">
+            <table class="commits">
+                <thead>
+                    <tr><th>Nr.</th><th>Faceți commit când…</th><th>Cum verificați</th><th>Mesajul</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>Ați creat repository-ul, folderele <code>css/</code> și <code>js/</code>, fișierele goale <code>index.html</code>, <code>style.css</code>, <code>app.js</code> și <code>README.md</code> cu numele, grupa și varianta.</td><td>Pe GitHub se văd toate fișierele.</td><td><code>Structura proiectului</code></td></tr>
+                    <tr><td>2</td><td>În <code>index.html</code> există <b>toate</b> elementele din design (titlu, câmpuri, butoane, mesaje, zona de rezultat), fiecare cu <code>id</code>-ul lui, iar <code>style.css</code> și <code>app.js</code> sunt legate.</td><td>Deschideți pagina: totul apare unul sub altul, fără culori. E normal să se vadă încă și mesajele de eroare.</td><td><code>HTML-ul paginii</code></td></tr>
+                    <tr><td>3</td><td>CSS-ul e gata: pagina arată ca <b>imaginea 1</b>. Ce trebuie să apară abia mai târziu (erori, mesaje, rezultat) e ascuns cu <code>display: none</code>.</td><td>Puneți pagina lângă imaginea 1 și comparați culorile, dimensiunile, distanțele.</td><td><code>Stilurile paginii</code></td></tr>
+                    <tr><td>4</td><td>La click pe buton (cu bifa pusă) fiecare câmp e verificat: cel greșit primește chenar roșu și mesaj, cel corect le pierde.</td><td>Completați greșit toate câmpurile: pagina arată ca <b>imaginea 2</b>. Corectați un câmp și apăsați iar: eroarea lui dispare.</td><td><code>Validarea câmpurilor</code></td></tr>
+                    <tr><td>5</td><td>Fără bifă, butonul e gri și nu face nimic. Cu toate câmpurile corecte, formularul dispare și apare mesajul cu datele introduse.</td><td>Completați corect: pagina arată ca <b>imaginea 3</b>.</td><td><code>Bifa și mesajul de succes</code></td></tr>
+                </tbody>
+            </table>
+            </div>
+            <p class="mt">Nu faceți un singur commit la sfârșit: fără commit-urile din tabel, punctul pentru GitHub nu se acordă.</p>
+            <ul>
+                <li>Fără stiluri în HTML (<code>style="..."</code>): tot CSS-ul stă în <code>css/style.css</code>.</li>
+                <li>Fără Bootstrap, jQuery sau alte biblioteci.</li>
+                <li>Codul îl scrieți voi. Două lucrări cu cod identic primesc nota 1 amândouă.</li>
+            </ul>
+        </section>
+
+        <section>
+            <h2>Baremul de notare</h2>
+            <table>
+                <thead>
+                    <tr><th>Nr.</th><th>Criteriu</th><th class="points">Puncte</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>HTML: câmpuri cu <code>label</code> și <code>id</code>, mesajele de eroare și mesajul de succes există în pagină, fișierele CSS și JS sunt legate</td><td class="points">1</td></tr>
+                    <tr><td>2</td><td>CSS după design: formularul centrat, culorile, câmpurile, butonul</td><td class="points">2</td></tr>
+                    <tr><td>3</td><td>Validarea câmpului „Nume” (cel puțin 3 caractere)</td><td class="points">1</td></tr>
+                    <tr><td>4</td><td>Validarea câmpului „Email” (conține <code>@</code>)</td><td class="points">1</td></tr>
+                    <tr><td>5</td><td>Validarea câmpului „Parolă” (cel puțin 6 caractere)</td><td class="points">1</td></tr>
+                    <tr><td>6</td><td>Câmpul greșit: chenar roșu și mesaj; după corectare dispar</td><td class="points">1</td></tr>
+                    <tr><td>7</td><td>Bifa: butonul e gri și nu face nimic până la bifare</td><td class="points">1</td></tr>
+                    <tr><td>8</td><td>Formularul se ascunde și apare mesajul de confirmare cu datele introduse</td><td class="points">1</td></tr>
+                    <tr><td>9</td><td>GitHub: repository corect, cele 5 commit-uri din tabel, cu mesajele date</td><td class="points">1</td></tr>
+                    <tr class="total"><td></td><td>Total</td><td class="points">10</td></tr>
+                    <tr class="bonus"><td></td><td>Bonus: verificarea în timp real (evenimentul <code>input</code>) (nota nu depășește 10)</td><td class="points">+1</td></tr>
+                </tbody>
+            </table>
+        </section>
+
+    </div>
+</body>
+</html>

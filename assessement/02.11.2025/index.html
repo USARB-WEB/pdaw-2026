@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lucrare practică HTML + CSS + JS – variantele</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+            color: #1e2a38;
+            background-color: #eef0f3;
+        }
+
+        .page {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 32px 16px 48px;
+        }
+
+        header {
+            padding: 24px 28px;
+            border-radius: 12px;
+            background-color: #1e2a38;
+            color: #fff;
+        }
+
+        header h1 { margin: 0; font-size: 30px; line-height: 1.2; }
+
+        .meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px 24px;
+            margin-top: 12px;
+            color: #c9d3de;
+        }
+
+        .meta b { color: #fff; }
+
+        .intro {
+            margin-top: 20px;
+            padding: 20px 28px;
+            border-radius: 12px;
+            background-color: #fff;
+        }
+
+        .intro p { margin: 0; }
+
+        .variants {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .variant {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            padding: 16px;
+            border-radius: 12px;
+            background-color: #fff;
+            color: inherit;
+            text-decoration: none;
+            border: 2px solid transparent;
+            transition: border-color 0.2s;
+        }
+
+        .variant:hover { border-color: #f77f00; }
+
+        .number {
+            flex: none;
+            min-width: 64px;
+            padding: 0 8px;
+            height: 48px;
+            border-radius: 10px;
+            background-color: #1e2a38;
+            color: #fff;
+            font-size: 20px;
+            font-weight: bold;
+            line-height: 48px;
+            text-align: center;
+        }
+
+        .title { display: block; font-weight: bold; }
+
+        .type { display: block; color: #5c6b7a; font-size: 14px; }
+        .star-title { margin: 36px 0 4px; font-size: 24px; }
+
+        .star-note { margin: 0; color: #5c6b7a; }
+
+        .number.star { background-color: #f77f00; }
+    </style>
+</head>
+<body>
+    <div class="page">
+
+        <header>
+            <h1>Lucrare practică: HTML + CSS + JavaScript</h1>
+            <div class="meta">
+                <span>Disciplina: <b>PDAW</b></span>
+                <span>Timp: <b>90 de minute</b></span>
+                <span>Nivel: <b>începător</b></span>
+            </div>
+        </header>
+
+        <div class="intro">
+            <p>Deschideți varianta voastră. În ea găsiți designul, ce trebuie să facă pagina, cum se predă și baremul de notare.</p>
+        </div>
+
+        <nav class="variants">
+            <a class="variant" href="IS-1/index.html">
+                <span class="number">IS-1</span>
+                <span>
+                    <span class="title">Sala Forța</span>
+                    <span class="type">Formular cu validare</span>
+                </span>
+            </a>
+            <a class="variant" href="IS-2/index.html">
+                <span class="number">IS-2</span>
+                <span>
+                    <span class="title">Hai la drum</span>
+                    <span class="type">Formular cu validare</span>
+                </span>
+            </a>
+            <a class="variant" href="IS-3/index.html">
+                <span class="number">IS-3</span>
+                <span>
+                    <span class="title">Cafeneaua Boabe</span>
+                    <span class="type">Counter</span>
+                </span>
+            </a>
+            <a class="variant" href="IS-4/index.html">
+                <span class="number">IS-4</span>
+                <span>
+                    <span class="title">Florăria Petale</span>
+                    <span class="type">Mini-calculator</span>
+                </span>
+            </a>
+            <a class="variant" href="IS-5/index.html">
+                <span class="number">IS-5</span>
+                <span>
+                    <span class="title">Forno Vecchio</span>
+                    <span class="type">Formular cu validare</span>
+                </span>
+            </a>
+            <a class="variant" href="IS-6/index.html">
+                <span class="number">IS-6</span>
+                <span>
+                    <span class="title">Librăria Pagina 7</span>
+                    <span class="type">Counter</span>
+                </span>
+            </a>
+            <a class="variant" href="IS-7/index.html">
+                <span class="number">IS-7</span>
+                <span>
+                    <span class="title">Clinica Labuța</span>
+                    <span class="type">Mini-calculator</span>
+                </span>
+            </a>
+            <a class="variant" href="IS-8/index.html">
+                <span class="number">IS-8</span>
+                <span>
+                    <span class="title">Școala de dans Ritmo</span>
+                    <span class="type">Formular cu validare</span>
+                </span>
+            </a>
+            <a class="variant" href="IS-9/index.html">
+                <span class="number">IS-9</span>
+                <span>
+                    <span class="title">Casa Nordului</span>
+                    <span class="type">Mini-calculator</span>
+                </span>
+            </a>
+            <a class="variant" href="IS-10/index.html">
+                <span class="number">IS-10</span>
+                <span>
+                    <span class="title">Hotelul Brazii de Aur</span>
+                    <span class="type">Counter</span>
+                </span>
+            </a>
+            <a class="variant" href="IS-11/index.html">
+                <span class="number">IS-11</span>
+                <span>
+                    <span class="title">Cofetăria Bunica Ana</span>
+                    <span class="type">Formular cu validare</span>
+                </span>
+            </a>
+            <a class="variant" href="IS-12/index.html">
+                <span class="number">IS-12</span>
+                <span>
+                    <span class="title">Service auto Piston</span>
+                    <span class="type">Mini-calculator</span>
+                </span>
+            </a>
+            <a class="variant" href="IS-13/index.html">
+                <span class="number">IS-13</span>
+                <span>
+                    <span class="title">Studioul foto Lumina</span>
+                    <span class="type">Counter</span>
+                </span>
+            </a>
+            <a class="variant" href="IS-14/index.html">
+                <span class="number">IS-14</span>
+                <span>
+                    <span class="title">Școala Lingvo</span>
+                    <span class="type">Formular cu validare</span>
+                </span>
+            </a>
+            <a class="variant" href="IS-15/index.html">
+                <span class="number">IS-15</span>
+                <span>
+                    <span class="title">Magazinul Pedala</span>
+                    <span class="type">Mini-calculator</span>
+                </span>
+            </a>
+            <a class="variant" href="IS-16/index.html">
+                <span class="number">IS-16</span>
+                <span>
+                    <span class="title">Clinica Zâmbet</span>
+                    <span class="type">Counter</span>
+                </span>
+            </a>
+            <a class="variant" href="IS-17/index.html">
+                <span class="number">IS-17</span>
+                <span>
+                    <span class="title">Vinăria Dealul Viilor</span>
+                    <span class="type">Formular cu validare</span>
+                </span>
+            </a>
+            <a class="variant" href="IS-18/index.html">
+                <span class="number">IS-18</span>
+                <span>
+                    <span class="title">Sushi Sakura</span>
+                    <span class="type">Mini-calculator</span>
+                </span>
+            </a>
+        </nav>
+
+        <h2 class="star-title">Variante cu steluță ★</h2>
+        <p class="star-note">Mai grele: folosesc array-uri. Oricine poate alege una dintre ele în locul variantei sale.</p>
+        <nav class="variants">
+            <a class="variant" href="star-1/index.html">
+                <span class="number star">★1</span>
+                <span>
+                    <span class="title">Piața Centrală</span>
+                    <span class="type">Lista de cumpărături, cu array</span>
+                </span>
+            </a>
+            <a class="variant" href="star-2/index.html">
+                <span class="number star">★2</span>
+                <span>
+                    <span class="title">Agenda studentului</span>
+                    <span class="type">Lista de teme, cu array</span>
+                </span>
+            </a>
+            <a class="variant" href="star-3/index.html">
+                <span class="number star">★3</span>
+                <span>
+                    <span class="title">Catalogul meu</span>
+                    <span class="type">Note și media, cu array</span>
+                </span>
+            </a>
+            <a class="variant" href="star-4/index.html">
+                <span class="number star">★4</span>
+                <span>
+                    <span class="title">Știi web?</span>
+                    <span class="type">Quiz, cu array</span>
+                </span>
+            </a>
+            <a class="variant" href="star-5/index.html">
+                <span class="number star">★5</span>
+                <span>
+                    <span class="title">Ce gătim vineri?</span>
+                    <span class="type">Sondaj, cu array</span>
+                </span>
+            </a>
+        </nav>
+
+
+
+
+
+
+
+
+
+
+
+    </div>
+</body>
+</html>
